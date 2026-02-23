@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Performance Appraisal Report</title>
+
+  <style>
+    body {font-family: Arial; margin: 20px;}
+    h2, h3 {text-align:center;}
+    table {border-collapse: collapse; width: 100%; margin-bottom: 15px;}
+    table, th, td {border: 1px solid black;}
+    th, td {padding: 8px; text-align: left;}
+    input, textarea {width: 100%; box-sizing: border-box; padding:5px;}
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      background: green;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {background: darkgreen;}
+    #status {text-align:center; font-weight:bold;}
+  </style>
+</head>
+
+<body>
+
+<h2>Performance Appraisal Report</h2>
+<h3>Part 1 – Section 1</h3>
+
+<form id="myForm">
+
+<label>1. Name of Officer</label>
+<input type="text" name="name" required>
+
+<label>2. Cadre</label>
+<input type="text" name="cadre">
+
+<label>3. Date of Birth</label>
+<input type="date" name="dob">
+
+<label>4. Present Post</label>
+<input type="text" name="post">
+
+<label>5. Date of Appointment</label>
+<input type="date" name="appointment">
+
+<label>6. Department / Office</label>
+<input type="text" name="department">
+
+<h3>7. Reporting & Reviewing Officers</h3>
+
+<table>
+<tr>
+<th>Type</th>
+<th>Name</th>
+<th>Designation</th>
+<th>Period</th>
+</tr>
+
+<tr>
+<td>Reporting Officer</td>
+<td><input type="text" name="rep_name"></td>
+<td><input type="text" name="rep_desg"></td>
+<td><input type="text" name="rep_period"></td>
+</tr>
+
+<tr>
+<td>Reviewing Officer</td>
+<td><input type="text" name="rev_name"></td>
+<td><input type="text" name="rev_desg"></td>
+<td><input type="text" name="rev_period"></td>
+</tr>
+</table>
+
+<h3>8. Leave Details</h3>
+
+<table>
+<tr>
+<th>Period</th>
+<th>Type</th>
+<th>Remarks</th>
+</tr>
+
+<tr>
+<td><input type="text" name="leave_period"></td>
+<td><input type="text" name="leave_type"></td>
+<td><input type="text" name="leave_remarks"></td>
+</tr>
+</table>
+
+<h3>9. Training Details</h3>
+
+<table>
+<tr>
+<th>Period From</th>
+<th>To</th>
+<th>Institute</th>
+<th>Subject</th>
+</tr>
+
+<tr>
+<td><input type="date" name="train_from"></td>
+<td><input type="date" name="train_to"></td>
+<td><input type="text" name="institute"></td>
+<td><input type="text" name="subject"></td>
+</tr>
+</table>
+
+<h3>11. Assets Declaration Date</h3>
+<input type="date" name="assets_date">
+
+<br><br>
+
+<label>Date</label>
+<input type="date" name="final_date">
+
+<label>Place</label>
+<input type="text" name="place">
+
+<br><br>
+
+<button type="submit">Submit</button>
+
+</form>
+
+<p id="status"></p>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbzvHfJCXhVHt7CEEXW_eIHATDnalzH3fSdymOkyN8nILNceFFbtaAXzcTjLrDf6HwAn/exec";
+
+document.getElementById("myForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const formData = new FormData(this);
+
+  fetch(scriptURL, {
+    method: "POST",
+    body: formData
+  })
+  .then(response => {
+    document.getElementById("status").innerHTML = "✅ Form submitted successfully";
+    document.getElementById("myForm").reset();
+  })
+  .catch(error => {
+    document.getElementById("status").innerHTML = "❌ Submission failed";
+  });
+});
+</script>
+
+</body>
+</html>
